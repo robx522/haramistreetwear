@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HARAMI CLOTHING</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       EASY-TO-EDIT VARIABLES — change colors, fonts, sizes here
+       ============================================================ */
+    :root {
+      --color-bg:        #0e0e0e;       /* page background */
+      --color-surface:   #1a1a1a;       /* card background */
+      --color-accent:    #c8a96e;       /* gold accent color */
+      --color-accent-light: #e8c98e;    /* lighter gold for hover */
+      --color-text:      #f0ece4;       /* main text color */
+      --color-text-muted:#9a9080;       /* secondary text color */
+      --color-border:    #2e2b26;       /* subtle border color */
+
+      --font-heading:    'Playfair Display', Georgia, serif;
+      --font-body:       'DM Sans', Helvetica, sans-serif;
+
+      --max-width:       1100px;        /* max content width */
+      --section-padding: 90px 20px;     /* top/bottom section spacing */
+      --border-radius:   12px;          /* card corner rounding */
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: none;
+    }
+
+    /* ============================================================
+       REUSABLE HELPER CLASSES
+       ============================================================ */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: var(--section-padding);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--color-text);
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+      max-width: 520px;
+      margin-bottom: 48px;
+    }
+
+    /* ============================================================
+       BUTTON STYLES
+       ============================================================ */
+
+    /* Primary filled button */
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--color-accent);
+      color: #0e0e0e;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-light);
+      transform: translateY(-2px);
+    }
+
+    /* Outline / ghost button */
+    .btn-outline {
+      display: inline-block;
+      background-color: transparent;
+      color: var(--color-accent);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 15px 34px;
+      border-radius: 4px;
+      border: 1.5px solid var(--color-accent);
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--color-accent);
+      color: #0e0e0e;
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       NAVIGATION BAR
+       ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 20px 0;
+      background: rgba(14, 14, 14, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      transition: padding 0.3s ease;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .navbar-logo {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--color-text);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .navbar-logo span { color: var(--color-accent); }
+
+    .navbar-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .navbar-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      transition: color 0.2s;
+    }
+
+    .navbar-links a:hover { color: var(--color-accent); }
+
+    /* Hamburger (hidden on desktop) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-text);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--color-border);
+      padding: 16px 20px;
+      background: var(--color-bg);
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    /* ============================================================
+       HERO SECTION
+       ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 20px 80px;
+    }
+
+    /* Decorative background texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 50%, rgba(200,169,110,0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200,169,110,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Vertical lines decoration */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--color-border), transparent);
+    }
+
+    .hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      border: 1px solid rgba(200,169,110,0.3);
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent);
+    }
+
+    .hero-headline {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--color-text);
+      margin-bottom: 22px;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .hero-subheadline {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      max-width: 440px;
+      margin-bottom: 38px;
+      line-height: 1.75;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 52px;
+      padding-top: 32px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .hero-stat-number {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Hero visual placeholder — replace with your product image */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-image-frame {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 3 / 4;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(200,169,110,0.08) 0%, transparent 60%);
+    }
+
+    .hero-image-placeholder {
+      text-align: center;
+      color: var(--color-text-muted);
+      z-index: 1;
+    }
+
+    .hero-image-placeholder svg {
+      width: 64px;
+      height: 64px;
+      stroke: var(--color-accent);
+      opacity: 0.4;
+      margin-bottom: 12px;
+    }
+
+    .hero-image-placeholder p {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Gold accent badge on image */
+    .hero-image-tag {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: var(--color-accent);
+      color: #0e0e0e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 4px;
+    }
+
+    /* ============================================================
+       MARQUEE / SCROLLING BAND
+       ============================================================ */
+    .marquee-section {
+      background: var(--color-accent);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 24px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #0e0e0e;
+    }
+
+    .marquee-item::after {
+      content: '✦';
+      font-size: 0.6rem;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       FEATURES / BENEFITS SECTION
+       ============================================================ */
+    .features-section {
+      background: var(--color-bg);
+    }
+
+    .features-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 60px;
+    }
+
+    .features-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      padding: 40px 32px;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(200,169,110,0.4);
+      transform: translateY(-4px);
+    }
+
+    /* Subtle top-line accent on hover */
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--color-accent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(200,169,110,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .feature-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--color-accent);
+    }
+
+    .feature-title {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 12px;
+    }
+
+    .feature-description {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       TESTIMONIALS SECTION
+       ============================================================ */
+    .testimonials-section {
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .testimonials-header { text-align: center; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: border-color 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(200,169,110,0.35);
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+    }
+
+    .star {
+      color: var(--color-accent);
+      font-size: 1rem;
+    }
+
+    .testimonial-quote {
+      font-size: 1rem;
+      color: var(--color-text);
+      line-height: 1.75;
+      flex: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-top: 1px solid var(--color-border);
+      padding-top: 20px;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(200,169,110,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .author-handle {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================================
+       CONTACT / FINAL CTA SECTION
+       ============================================================ */
+    .cta-section {
+      background: var(--color-bg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(200,169,110,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .cta-inner .section-title { margin-bottom: 18px; }
+
+    .cta-inner .section-subtitle {
+      margin: 0 auto 42px;
+      max-width: 460px;
+    }
+
+    .cta-button-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Simple contact row */
+    .cta-contact-row {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      align-items: center;
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+    }
+
+    .cta-contact-row a {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      border-top: 1px solid var(--color-border);
+      padding: 36px 20px;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--color-text);
+    }
+
+    .footer-logo span { color: var(--color-accent); }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--color-accent); }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================================
+       RESPONSIVE — TABLETS (max 768px)
+       ============================================================ */
+    @media (max-width: 768px) {
+      :root {
+        --section-padding: 70px 20px;
+      }
+
+      /* Show hamburger, hide links */
+      .hamburger { display: flex; }
+      .navbar-links { display: none; }
+
+      /* Stack hero */
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+      }
+
+      .hero-subheadline { margin: 0 auto 38px; }
+
+      .hero-cta-group { justify-content: center; }
+
+      .hero-stats { justify-content: center; }
+
+      .hero-visual { order: -1; }
+
+      .hero-image-frame { max-width: 320px; margin: 0 auto; }
+
+      /* Stack features */
+      .features-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      /* Stack testimonials */
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      /* Footer */
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ============================================================
+       RESPONSIVE — SMALL PHONES (max 480px)
+       ============================================================ */
+    @media (max-width: 480px) {
+      .hero-stats { flex-direction: column; gap: 20px; }
+      .cta-button-group { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-outline { width: 100%; max-width: 320px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <header>
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <a href="#" class="navbar-logo">HARAMI<span>STREETWEAR</span></a>
+
+        <ul class="navbar-links">
+          <li><a href="#features">Quality</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Shop Now</a></li>
+        </ul>
+
+        <!-- Hamburger button for mobile -->
+        <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Mobile navigation links -->
+      <div class="mobile-nav" id="mobile-nav">
+        <a href="#features" onclick="toggleMenu()">Quality</a>
+        <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+        <a href="#contact" onclick="toggleMenu()">Shop Now</a>
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section class="hero">
+    <div class="hero-inner">
+
+      <!-- Left: Text content -->
+      <div class="hero-content">
+        <span class="hero-badge">New 2025 Collection</span>
+
+        <h1 class="hero-headline">
+          Wear Something<br/>
+          <em>Worth Talking</em><br/>
+          About.
+        </h1>
+
+        <p class="hero-subheadline">
+          Premium shirts and merch crafted for people who care about what they put on.
+          Built to last, designed to stand out.
+        </p>
+
+        <div class="hero-cta-group">
+          <!-- ✏️ Edit the href to link to your shop -->
+          <a href="#contact" class="btn-primary">Shop the Collection</a>
+          <a href="#features" class="btn-outline">Why HARAMI Streetwear</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-number">4.9★</div>
+            <div class="hero-stat-label">Avg. Rating</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-number">12K+</div>
+            <div class="hero-stat-label">Happy Customers</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-number">100%</div>
+            <div class="hero-stat-label">Satisfaction Guarantee</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Product image -->
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <!--
+            ✏️ REPLACE with your product image:
+            <img src="your-product-photo.jpg" alt="Product photo" style="width:100%;height:100%;object-fit:cover;" />
+          -->
+          <div class="hero-image-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/>
+            </svg>
+            <p>Your Product Here</p>
+          </div>
+          <div class="hero-image-tag">Limited Drop</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       MARQUEE / SCROLLING TICKER
+       ============================================================ -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track">
+      <!-- Items repeated twice to create seamless loop -->
+      <span class="marquee-item">Free Shipping Over $60</span>
+      <span class="marquee-item">100% Premium Cotton</span>
+      <span class="marquee-item">Ethically Sourced</span>
+      <span class="marquee-item">30-Day Returns</span>
+      <span class="marquee-item">New Drops Weekly</span>
+      <span class="marquee-item">Free Shipping Over $60</span>
+      <span class="marquee-item">100% Premium Cotton</span>
+      <span class="marquee-item">Ethically Sourced</span>
+      <span class="marquee-item">30-Day Returns</span>
+      <span class="marquee-item">New Drops Weekly</span>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       FEATURES / BENEFITS SECTION
+       ============================================================ -->
+  <section class="features-section section" id="features">
+    <div class="container">
+
+      <div class="features-header">
+        <span class="section-label">Why Choose Us</span>
+        <h2 class="section-title">Built Different,<br/> From the Ground Up</h2>
+        <p class="section-subtitle">
+          We obsess over every stitch so you don't have to. Here's what makes HARAMI Streetwear the brand people actually recommend.
+        </p>
+      </div>
+
+      <div class="features-grid">
+
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- T-shirt / fabric icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Premium-Grade Fabric</h3>
+          <p class="feature-description">
+            Every shirt starts with 100% ring-spun cotton — softer, stronger, and longer-lasting than standard tees. No scratchy tags, no shrink surprises after the first wash.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- Refresh / sustainability icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+              <polyline points="23 4 23 10 17 10" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="1 20 1 14 7 14" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Ethically Produced</h3>
+          <p class="feature-description">
+            We work only with certified fair-trade manufacturers. That means real living wages, safe working conditions, and a supply chain you can feel good about every time you wear our gear.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- Shield / guarantee icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="9 12 11 14 15 10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">30-Day Guarantee</h3>
+          <p class="feature-description">
+            Not 100% obsessed? Send it back — no questions, no hassle. We stand behind every item we ship. Free returns within 30 days, always. Your satisfaction is non-negotiable.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TESTIMONIALS SECTION
+       ============================================================ -->
+  <section class="testimonials-section section" id="testimonials">
+    <div class="container">
+
+      <div class="testimonials-header">
+        <span class="section-label">Real Customer Reviews</span>
+        <h2 class="section-title">Don't Take<br/>Our Word For It</h2>
+        <p class="section-subtitle" style="margin: 0 auto 48px;">
+          Over 12,000 happy customers — here's what a few of them had to say.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <p class="testimonial-quote">
+            "I've bought shirts from a dozen brands and HARAMI Streetwear genuinely hits different. After 30 washes it still looks brand new. The fit is perfect and the fabric is incredibly soft."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">JR</div>
+            <div>
+              <div class="author-name">James R.</div>
+              <div class="author-handle">Verified Buyer · Chicago, IL</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <p class="testimonial-quote">
+            "Ordered two tees for my team and the whole office noticed. We ended up ordering 15 more for our company merch. Delivery was fast and every single shirt was perfect."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SK</div>
+            <div>
+              <div class="author-name">Sofia K.</div>
+              <div class="author-handle">Verified Buyer · Austin, TX</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <p class="testimonial-quote">
+            "I was skeptical at first, but the 30-day return policy sold me. Turns out I didn't need it — the shirt was exactly as described. Already on my third order and not slowing down."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">ML</div>
+            <div>
+              <div class="author-name">Marcus L.</div>
+              <div class="author-handle">Verified Buyer · New York, NY</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FINAL CTA / CONTACT SECTION
+       ============================================================ -->
+  <section class="cta-section section" id="contact">
+    <div class="cta-inner">
+      <span class="section-label">Get Started Today</span>
+      <h2 class="section-title">Ready to Upgrade<br/>Your Wardrobe?</h2>
+      <p class="section-subtitle">
+        Join thousands of customers who've made the switch to quality they can actually feel. Shop the full collection or reach out — we'd love to help.
+      </p>
+
+      <div class="cta-button-group">
+        <!-- ✏️ Update href to your shop or order page -->
+        <a href="#" class="btn-primary">Shop the Collection</a>
+        <!-- ✏️ Update href to your email or contact form -->
+        <a href="mailto:haramistreetwear@gmail.com" class="btn-outline">Email Us</a>
+      </div>
+
+      <div class="cta-contact-row">
+        <span>Questions? Reach us at</span>
+        <!-- ✏️ Update this email address -->
+        <a href="mailto:haramistreetwear@gmail.com">haramistreetwear@gmail.com</a>
+        <span>or DM us on Instagram.</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">HARAMI<span>STREETWEAR</span></div>
+
+      <ul class="footer-links">
+        <!-- ✏️ Update these links to your actual pages -->
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+
+      <!-- ✏️ Update the year and business name -->
+      <p class="footer-copy">&copy; 2025 HARAMI Streetwear All rights reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT — Mobile menu toggle (keep at bottom of file)
+       ============================================================ -->
+  <script>
+    function toggleMenu() {
+      var nav = document.getElementById('mobile-nav');
+      nav.classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>
